@@ -3,13 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest">
+<meta name="description" content="MALL : trouvez facilement votre boutique dans le centre commercial.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MALL – Centre commercial">
+<meta property="og:description" content="Plan du centre commercial : trouvez une boutique et le chemin vers les sorties.">
 <meta name="theme-color" content="#1d4ed8">
-<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<title>Où est ma boutique ? – Étage 1</title>
+<link rel="icon" href="icon-192.png">
+<title>MALL – Centre commercial</title>
 <style>
 :root{--bg:#fafaf7;--card:#fff;--tx:#1f2328;--mut:#6b7280;--bd:#8a8f94;--acc:#1d4ed8;--stl:#d9d9d2;
 --gris:#a9aeb5;--jaune:#e9d85a;--vert:#7cc06f;--bleu:#9cc7ea;
@@ -26,7 +28,15 @@ input{width:100%;padding:14px;font-size:1.1rem;border:1.5px solid var(--bd);bord
 input:focus{outline:2px solid var(--acc);border-color:transparent}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-top:12px}
 .tag{display:inline-block;padding:2px 10px;border-radius:99px;color:#111;font-weight:600}
-.mut{color:var(--mut);font-size:.85rem}.bt{margin-top:8px;padding:10px 14px;border:0;border-radius:10px;background:var(--acc);color:#fff;font:600 1rem system-ui,sans-serif;cursor:pointer}#rt{pointer-events:none}.zb{display:flex;gap:8px;margin-bottom:8px}.bt.z{margin:0;flex:1;padding:8px 12px;font-size:1.1rem}
+.mut{color:var(--mut);font-size:.85rem}.notice{margin-top:12px;padding:12px 14px;border-radius:12px;background:#fff3cd;color:#5c4400;border:1px solid #f0c36d;font-size:1rem}.bt{margin-top:8px;padding:10px 14px;border:0;border-radius:10px;background:var(--acc);color:#fff;font:600 1rem system-ui,sans-serif;cursor:pointer}#rt,#ur,#userloc{pointer-events:none}.loc-controls{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}.loc-controls .bt{margin:0;flex:1;min-width:120px}.bt.loc-on{background:#0f766e}.bt.loc-stop{background:#b91c1c}.tab.on{background:var(--tx);color:var(--bg)}
+#ad{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:20px;padding-top:calc(20px + env(safe-area-inset-top,0px))}
+#ad[hidden]{display:none}
+.adb{background:var(--card);color:var(--tx);border-radius:16px;max-width:420px;width:100%;padding:18px;text-align:center}
+.adt{font-size:.75rem;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+#adc{min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px;margin:10px 0;padding:16px;color:#fff;font-weight:700;font-size:1.3rem}
+#adc img{max-width:100%;max-height:60vh;border-radius:12px;display:block}
+.adp{margin:6px 0 10px;font-size:.95rem}
+.adbar{height:6px;background:var(--bd);border-radius:3px;overflow:hidden}.adbar i{display:block;height:100%;width:0;background:var(--acc)}.zb{display:flex;gap:8px;margin-bottom:8px}.bt.z{margin:0;flex:1;padding:8px 12px;font-size:1.1rem}
 #wrap{touch-action:pan-x pan-y;overflow:auto;max-height:70vh;border-radius:10px;-webkit-overflow-scrolling:touch;background:#fff}
 svg{display:block;width:1600px;height:auto;background:#fff}
 .gris{fill:var(--gris)}.jaune{fill:var(--jaune)}.vert{fill:var(--vert)}.bleu{fill:var(--bleu)}.stl{fill:var(--stl)}
@@ -45,23 +55,28 @@ svg .bub{fill:#fff;font-weight:700;font-size:17px}
 </style>
 </head>
 <body>
+<div id="ad" hidden role="dialog" aria-label="Publicité"><div class="adb"><span class="adt">Publicité</span><div id="adc"></div><div class="adp">Votre résultat dans <b id="adn">10</b> s</div><div class="adbar"><i id="adi"></i></div></div></div>
 <main>
-<h1>Où est ma boutique ?</h1>
-<p class="sub">Étage 1 · tapez un numéro (ex. 1062 ou A45) ou touchez un local : le plan montre les chemins vers les sorties</p>
+<h1>MALL – Centre commercial</h1>
+<p class="sub">Étages 1 et 2 · tapez un numéro (ex. 1062, 2062, A45 ou B45) ou touchez un local. Puis tapez « escalier » ou « sortir » pour voir le chemin</p>
+<div class="zb" id="tabs"><button class="bt z tab on" data-f="1">Étage 1</button><button class="bt z tab" data-f="2">Étage 2</button></div>
 <input id="q" placeholder="Numéro de local" autocomplete="off">
 <div id="out" class="card mut">Saisissez un numéro pour voir son emplacement sur le plan.</div>
-<div class="card"><div class="zb"><button class="bt z" id="zo" aria-label="Réduire">−</button><button class="bt z" id="zf">Tout voir</button><button class="bt z" id="zi" aria-label="Agrandir">+</button></div><div id="wrap"><svg id="m" viewBox="255 440 1765 500" role="img" aria-label="Plan de l’étage 1"></svg></div>
-<p class="mut" style="margin:8px 0 0">Pincez avec deux doigts (ou touchez − et +) pour réduire ou agrandir le plan, faites-le glisser pour le parcourir. E1 à E6 = entrées et escaliers de l’étage. Plan redessiné d’après la photo du plan d’évacuation : vérifiez sur place.</p></div>
+<div class="notice"><b>Notez bien :</b> tous les escaliers qui descendent mènent à la sortie.</div>
+<div class="card"><div class="loc-controls"><button class="bt" id="setloc">📍 Ma position</button><button class="bt" id="trackloc">▶ Suivre mes pas</button><button class="bt" id="resetloc" style="background:#64748b">Effacer</button></div><p class="mut" id="lochelp">Pour voir où vous êtes : touchez « Ma position », puis touchez sur le plan l’endroit où vous vous trouvez. Ensuite « Suivre mes pas » fait avancer le point bleu quand vous marchez.</p><p class="mut" id="locstat"></p><div class="zb"><button class="bt z" id="zo" aria-label="Réduire">−</button><button class="bt z" id="zf">Tout voir</button><button class="bt z" id="zi" aria-label="Agrandir">+</button></div><div id="wrap"><svg id="m" viewBox="255 440 1765 500" role="img" aria-label="Plan de l’étage"></svg></div>
+<p class="mut" style="margin:8px 0 0">Pincez avec deux doigts (ou touchez − et +) pour réduire ou agrandir le plan, faites-le glisser pour le parcourir. E1 à E6 = entrées et escaliers de l’étage.</p></div>
+<p class="mut" style="font-size:.9rem;text-align:center">Créé par Sublime Joël</p>
 </main>
 <script>
+function floor1(){
 var T={a:function(x,y){return[182+.361*x,425+.334*y]},b:function(x,y){return[817+.326*x,377+.354*y]},c:function(x,y){return[1381+.31*x,439+.319*y]}};
-var L={},D="",ST=[];
+var L={},D="",ST=[],DB=[];
 function P(t,x0,y0,x1,y1){var p=T[t](x0,y0),q=T[t](x1,y1);return{x:p[0],y:p[1],w:q[0]-p[0],H:q[1]-p[1]}}
 function r(t,h,id,x0,y0,x1,y1){var o=P(t,x0,y0,x1,y1);o.h=h;L[id]=o}
 function g(t,h,x0,y0,x1,y1,c,ids){var n=Math.ceil(ids.length/c),w=(x1-x0)/c,H=(y1-y0)/n;ids.forEach(function(id,i){var cx=i%c,cy=Math.floor(i/c);if(id)r(t,h,id,x0+cx*w,y0+cy*H,x0+(cx+1)*w,y0+(cy+1)*H)})}
 function row(t,h,y0,y1,l){l.forEach(function(e){r(t,h,e[0],e[1],y0,e[2],y1)})}
 function A(a,b){var o=[];for(var i=a;i<=b;i++)o.push("A"+i);return o}
-function d(t,cls,x0,y0,x1,y1,txt,tc){var o=P(t,x0,y0,x1,y1);D+='<rect class="'+cls+'" x="'+o.x+'" y="'+o.y+'" width="'+o.w+'" height="'+o.H+'"/>';if(txt)D+='<text class="'+(tc||"b")+'" x="'+(o.x+o.w/2)+'" y="'+(o.y+o.H/2+6)+'">'+txt+'</text>';return o}
+function d(t,cls,x0,y0,x1,y1,txt,tc){var o=P(t,x0,y0,x1,y1);if(cls.indexOf("hl")<0)DB.push(o);D+='<rect class="'+cls+'" x="'+o.x+'" y="'+o.y+'" width="'+o.w+'" height="'+o.H+'"/>';if(txt)D+='<text class="'+(tc||"b")+'" x="'+(o.x+o.w/2)+'" y="'+(o.y+o.H/2+6)+'">'+txt+'</text>';return o}
 // ===== GRIS (ouest)
 g("a","gris",300,75,650,350,2,["1092","1094","1093","1095"]);
 g("a","gris",795,90,965,355,1,["1096","1097"]);
@@ -93,7 +108,7 @@ r("b","vert","1108",1335,225,1445,365);r("b","vert","1109",1335,375,1445,545);
 r("b","vert","1110",1520,225,1730,525);r("b","vert","1111",1735,225,1890,525);
 g("b","vert",460,645,795,1150,2,["1062","1066","1063","1067","1064","1068","1065","1069"]);
 g("b","vert",940,630,1175,1105,2,["1070","1074","1071","1075","1072","1076","1073","1077"]);
-g("b","stl",1720,595,1890,890,2,["A42","A45","A43","A46","A44","A47"]);
+g("b","stl",1720,640,1890,890,2,["A42","A45","A43","A46","A44","A47"]);
 row("b","vert",1215,1365,[["1017",525,650],["1018",655,820]]);
 row("b","vert",1370,1520,[["1022",525,650],["1023",655,820]]);
 var X=[960,1040,1150,1270,1430,1585];
@@ -106,15 +121,15 @@ g("c","bleu",440,50,735,440,1,["1112","1113"]);
 g("c","bleu",880,50,1085,430,1,["1114","1115"]);
 r("c","bleu","1116",1090,50,1285,430);
 g("c","bleu",1300,50,1480,430,1,["1117","1118"]);
-g("c","bleu",1660,50,2060,410,2,["1119","1121","1120","1122"]);
+g("c","bleu",1660,50,1935,410,2,["1119","1121","1120","1122"]);
 g("c","bleu",460,550,690,1100,1,["1078","1079","1080","1081"]);
 g("c","stl",700,540,775,1090,1,A(56,63).reverse());
 g("c","stl",885,600,940,1085,1,A(64,70));
 g("c","bleu",945,545,1180,850,1,["1082","1083"]);
-g("c","bleu",1645,520,2035,1140,2,["1084","1088","1085","1089","1086","1090","1087","1091"]);
+g("c","bleu",1645,520,1925,1140,2,["1084","1088","1085","1089","1086","1090","1087","1091"]);
 g("c","bleu",565,1225,1225,1530,4,["1036","1037","1038","1039","1040","1041","1042","1043"]);
 g("c","stl",515,1235,562,1535,1,A(71,74));
-g("c","bleu",1625,1210,2000,1420,2,["1044","1046","1045","1047"]);
+g("c","bleu",1625,1210,1835,1420,2,["1044","1046","1045","1047"]);
 // ===== Décor
 d("b","jaune hl",605,215,1305,525,"Hall BR01");d("b","vd",880,215,1120,355);
 d("a","wc",1650,175,1850,495,"WC","sx");d("c","wc",60,0,430,460,"WC","sx");
@@ -128,53 +143,160 @@ D+='<text class="b" x="'+P("c",1390,780,1390,780).x+'" y="'+P("c",1390,780,1390,
 function S(n,t,x0,y0,x1,y1){var e=/^E\d/.test(n),o=d(t,"st",x0,y0,x1,y1,e?(n=="E1"?"Sortie":"Escalier"):n,"sy");if(e){ST.push([n,o.x+o.w/2,o.y+o.H/2,o.x,o.y,o.w,o.H]);D+='<text class="sx en" x="'+(o.x+o.w/2)+'" y="'+(o.y-5)+'">Entrée '+n+'</text>'}}
 S("E6","a",710,650,960,750);S("E5","a",1030,865,1215,1040);S("E4","a",1760,865,1895,1045);
 S("E3","b",1720,900,1895,1100);S("E2","c",955,880,1190,1100);S("E1","c",1930,450,2040,510);
-S("Escalier","a",665,85,780,230);S("Escalier","a",1555,1145,1665,1375);S("Escalier","b",1715,1205,1805,1440);
+S("Escalier","a",665,85,780,230);S("Ascenseur","a",1555,1145,1665,1375);S("Ascenseur","b",1715,1205,1805,1440);
 (function(){var a=[];for(var x=330;x<=1950;x+=150){a.push([x,594],[x+70,792])}for(var x=400;x<=1900;x+=200)a.push([x,918]);return a})().forEach(function(p){D+='<text class="co" x="'+p[0]+'" y="'+p[1]+'">Couloir</text>'});
 [[275,650],[275,780],[275,880],[785,650],[785,760],[775,860],[1100,650],[1100,760],[1100,860],[1485,650],[1485,760],[1485,860],[1092,850]].forEach(function(p){D+='<text class="co" transform="rotate(-90 '+p[0]+' '+p[1]+')" x="'+p[0]+'" y="'+p[1]+'">Couloir</text>'});
+
+return{L:L,D:D,ST:ST,DB:DB,VV:[[275,594,918],[795,594,918],[645,792,918],[1100,594,918],[1485,594,792],[1820,594,918],[1995,594,918]],YS:[594,792,918]}}
+function floor2(){
+var T={o:function(x,y){return[258+(x-75)*.839,455+(y-545)*.78]}};
+var L={},D="",ST=[],DB=[];
+function P(t,x0,y0,x1,y1){var p=T[t](x0,y0),q=T[t](x1,y1);return{x:p[0],y:p[1],w:q[0]-p[0],H:q[1]-p[1]}}
+function r(t,h,id,x0,y0,x1,y1){var o=P(t,x0,y0,x1,y1);o.h=h;L[id]=o}
+function g(t,h,x0,y0,x1,y1,c,ids){var n=Math.ceil(ids.length/c),w=(x1-x0)/c,H=(y1-y0)/n;ids.forEach(function(id,i){var cx=i%c,cy=Math.floor(i/c);if(id)r(t,h,id,x0+cx*w,y0+cy*H,x0+(cx+1)*w,y0+(cy+1)*H)})}
+function row(t,h,y0,y1,l){l.forEach(function(e){r(t,h,e[0],e[1],y0,e[2],y1)})}
+function A(a,b){var o=[];for(var i=a;i<=b;i++)o.push("A"+i);return o}
+function d(t,cls,x0,y0,x1,y1,txt,tc){var o=P(t,x0,y0,x1,y1);if(cls.indexOf("hl")<0)DB.push(o);D+='<rect class="'+cls+'" x="'+o.x+'" y="'+o.y+'" width="'+o.w+'" height="'+o.H+'"/>';if(txt)D+='<text class="'+(tc||"b")+'" x="'+(o.x+o.w/2)+'" y="'+(o.y+o.H/2+6)+'">'+txt+'</text>';return o}
+function S(n,t,x0,y0,x1,y1){var e=/^E\d/.test(n),o=d(t,"st",x0,y0,x1,y1,e?(n=="E1"?"Sortie":"Escalier"):n,"sy");if(e){ST.push([n,o.x+o.w/2,o.y+o.H/2,o.x,o.y,o.w,o.H]);D+='<text class="sx en" x="'+(o.x+o.w/2)+'" y="'+(o.y-5)+'">Entrée '+n+'</text>'}}
+function V(x0,y0,x1,y1,nm){var o=d("o","vd",x0,y0,x1,y1,nm,"b");D+='<text class="sx" x="'+(o.x+o.w/2)+'" y="'+(o.y+o.H/2+30)+'">Vide sur étage 1</text>'}
+var VV2=[[270,580,915],[688,580,915],[820,580,915],[1139,580,915],[1244,580,771],[1479,580,771],[1860,580,915],[2003,580,915]];
+g("o","gris",112,550,262,662,2,["2092", "2094", "2093", "2095"]);
+g("o","gris",395,552,440,662,1,["2096", "2097"]);
+r("o","gris","2098",443,552,525,662);
+g("o","gris",108,733,265,935,2,["2048", "2052", "2049", "2053", "2050", "2054", "2051", "2055"]);
+g("o","gris",455,733,553,865,1,["2056", "2057"]);
+row("o","gris",983,1045,[["2000", 100, 189], ["2001", 189, 245], ["2002", 245, 323], ["2003", 323, 392], ["2004", 392, 459], ["2005", 459, 548]]);
+row("o","gris",1048,1112,[["2006", 100, 189], ["2007", 189, 245], ["2008", 245, 323], ["2009", 323, 392], ["2010", 392, 459], ["2011", 459, 548]]);
+g("o","jaune",527,552,597,672,1,["2099", "2100"]);
+g("o","jaune",698,555,740,682,1,["2101", "2102"]);
+r("o","jaune","2103",848,618,912,685);
+r("o","jaune","2104",915,618,978,685);
+g("o","jaune",613,730,697,935,1,["2058", "2059", "2060", "2061"]);
+g("o","jaune",618,983,697,1105,1,["2012", "2013"]);
+g("o","jaune",808,960,990,1108,3,["2014", "2015", "2016", "2019", "2020", "2021"]);
+g("o","vert",980,555,1050,688,3,["2105", "2106", "2107"]);
+r("o","vert","2109",1270,565,1340,620);
+r("o","vert","2108",1270,622,1340,700);
+r("o","vert","2110",1345,622,1418,700);
+r("o","vert","2111",1420,622,1478,700);
+g("o","vert",978,722,1108,935,2,["2062", "2066", "2063", "2067", "2064", "2068", "2065", "2069"]);
+g("o","vert",1143,722,1215,935,2,["2070", "2074", "2071", "2075", "2072", "2076", "2073", "2077"]);
+g("o","vert",990,960,1112,1108,2,["2017", "2018", "2022", "2023"]);
+g("o","vert",1145,958,1505,1100,5,["2024", "2025", "2026", "2027", "2028", "2029", "2030", "2031", "2032", "2033"]);
+g("o","bleu",1558,565,1620,690,1,["2112", "2113"]);
+r("o","bleu","2114",1738,565,1788,627);
+r("o","bleu","2117",1792,565,1900,627);
+r("o","bleu","2115",1738,630,1788,690);
+r("o","bleu","2116",1792,630,1842,690);
+r("o","bleu","2118",1846,630,1900,690);
+g("o","bleu",2000,568,2140,690,2,["2119", "2121", "2120", "2122"]);
+g("o","bleu",1585,725,1650,925,1,["2078", "2079", "2080", "2081"]);
+g("o","bleu",1734,725,1818,845,1,["2082", "2083"]);
+g("o","bleu",2010,722,2140,945,2,["2084", "2088", "2085", "2089", "2086", "2090", "2087", "2091"]);
+g("o","bleu",1600,975,1665,1100,1,["2034", "2035"]);
+g("o","bleu",1740,975,1980,1105,4,["2036", "2037", "2038", "2039", "2043", "2042", "2041", "2040"]);
+g("o","bleu",2020,975,2140,1105,2,["2044", "2045", "2046", "2047"]);
+g("o","stl",285,832,420,850,5,["B1", "B2", "B3", "B4", "B5"]);
+r("o","stl","B6",388,733,425,795);
+g("o","stl",550,983,568,1112,1,["B8", "B7"]);
+g("o","stl",553,733,575,935,1,["B12", "B11", "B10", "B9"]);
+g("o","stl",620,550,645,688,1,["B16", "B15", "B14", "B13"]);
+g("o","stl",655,550,685,688,1,["B17", "B18", "B19", "B20"]);
+g("o","stl",598,730,612,935,1,["B21", "B22", "B23", "B24", "B25", "B26", "B27", "B28"]);
+g("o","stl",600,983,617,1105,1,["B29", "B30", "B31", "B32"]);
+g("o","stl",790,975,806,1100,1,["B36", "B35", "B34"]);
+g("o","stl",773,730,800,812,1,["B39", "B38", "B37"]);
+g("o","stl",1447,725,1478,815,1,["B40", "B41", "B42"]);
+g("o","stl",1508,975,1525,1090,1,["B43", "B44", "B45"]);
+g("o","stl",1666,975,1686,1100,1,["B46", "B47", "B48", "B49", "B50"]);
+g("o","stl",1652,725,1668,925,1,["B58", "B57", "B56", "B55", "B54", "B53", "B52", "B51"]);
+g("o","stl",1655,565,1678,690,1,["B62", "B61", "B60", "B59"]);
+g("o","stl",1685,565,1708,690,1,["B63", "B64", "B65", "B66"]);
+g("o","stl",1710,725,1732,905,1,["B67", "B68", "B69", "B70"]);
+g("o","stl",1722,975,1738,1100,1,["B71", "B72", "B73", "B74"]);
+d("o","wc",745,550,840,682,"WC","sx");d("o","wc",1482,565,1555,690,"WC","sx");
+d("o","jaune hl",1118,555,1245,698,"Hall BR02");d("o","vd",1125,562,1190,612);
+V(290,733,385,830,"Hall Gris");V(285,872,415,935,"Hall Gris");V(808,718,975,930,"Hall Jaune");V(1285,718,1435,925,"Hall Vert");V(1835,720,1960,945,"Hall Bleu");
+S("Escalier","o",290,555,365,605);S("E5","o",455,868,553,935);S("E4","o",750,848,805,930);S("E3","o",1468,845,1515,925);S("E2","o",1735,848,1815,925);
+S("Ascenseur","o",700,983,745,1090);S("Ascenseur","o",1550,978,1598,1095);
+(function(){var a=[];for(var x=330;x<=1950;x+=150){a.push([x,581],[x+70,771])}for(var x=400;x<=1900;x+=200)a.push([x,915]);a.forEach(function(p){D+='<text class="co" x="'+p[0]+'" y="'+p[1]+'">Couloir</text>'});
+VV2.forEach(function(v){[650,720,820,870].forEach(function(y){if(y>v[1]&&y<v[2])D+='<text class="co" transform="rotate(-90 '+v[0]+' '+y+')" x="'+v[0]+'" y="'+y+'">Couloir</text>'})})})();
+return{L:L,D:D,ST:ST,DB:DB,VV:VV2,YS:[580,771,915]}}
 // ===== Cases + numéros
-var s="",txt="";
-for(var id in L){var c=L[id],cl=id[0]=="A"?"stl":c.h,n=id.length;
+var m=document.getElementById("m"),CUR=1,L,ST,GR=[],F={};
+function draw(fl){CUR=fl;L=F[fl].L;ST=F[fl].ST;GR=F[fl].G||(F[fl].G=mkG(F[fl].VV,F[fl].YS));var D=F[fl].D,s="",txt="";
+for(var id in L){var c=L[id],cl=/^[AB]/.test(id)?"stl":c.h,n=id.length;
 s+='<rect class="c '+cl+'" data-id="'+id+'" x="'+c.x+'" y="'+c.y+'" width="'+c.w+'" height="'+c.H+'"/>';
 var fh=Math.min((c.w-3)/(.6*n),c.H*.7,15),fv=Math.min((c.H-3)/(.6*n),c.w*.7,15),cx=c.x+c.w/2,cy=c.y+c.H/2;
 if(fh>=fv&&fh>=6)txt+='<text class="l" style="font-size:'+fh+'px" x="'+cx+'" y="'+(cy+fh*.35)+'">'+id+'</text>';
 else if(fv>=6)txt+='<text class="l" style="font-size:'+fv+'px" transform="rotate(-90 '+cx+' '+cy+')" x="'+cx+'" y="'+(cy+fv*.35)+'">'+id+'</text>'}
-var m=document.getElementById("m");m.innerHTML=D+s+txt+'<g id="rt"></g><g id="pin"></g>';
+m.innerHTML=D+s+txt+'<g id="rt"></g><g id="ur"></g><g id="pin"></g><g id="userloc"></g>';pin=document.getElementById("pin");drawUserLocation();document.querySelectorAll("#tabs .tab").forEach(function(b){b.classList.toggle("on",+b.dataset.f===fl)})}
 var N={gris:"Hall Gris",jaune:"Hall Jaune",vert:"Hall Vert",bleu:"Hall Bleu",stl:""},C={gris:"var(--gris)",jaune:"var(--jaune)",vert:"var(--vert)",bleu:"var(--bleu)"};
 var q=document.getElementById("q"),out=document.getElementById("out"),pin=document.getElementById("pin"),wrap=document.getElementById("wrap");
-function clear(){document.getElementById("rt").innerHTML="";pin.innerHTML="";document.querySelectorAll(".sel,.near").forEach(function(e){e.classList.remove("sel","near")})}
-function search(){var v=q.value.trim().toUpperCase().replace(/\s/g,"");if(v&&("SORTIES".indexOf(v)===0||"SORTIR".indexOf(v)===0)){if(v.length>=6)exits();return}clear();
+function clear(){document.getElementById("rt").innerHTML="";var _u=document.getElementById("ur");if(_u)_u.innerHTML="";pin.innerHTML="";document.querySelectorAll(".sel,.near").forEach(function(e){e.classList.remove("sel","near")})}
+function search(){var v=q.value.trim().toUpperCase().replace(/\s/g,"");if(v&&("SORTIES".indexOf(v)===0||"SORTIR".indexOf(v)===0||"ESCALIERS".indexOf(v)===0)){if("ESCALIERS".indexOf(v)===0){if(v.length>=8)stairs()}else if(v.length>=6)exits();return}clear();
 if(!v){out.className="card mut";out.textContent="Saisissez un numéro pour voir son emplacement sur le plan.";return}
-var k=/^A\d+$/.test(v)?"A"+(+v.slice(1)):(/^\d+$/.test(v)?String(+v):v),c=L[k];
+var k=/^[AB]\d+$/.test(v)?v[0]+(+v.slice(1)):(/^\d+$/.test(v)?String(+v):v),fl=F[1].L[k]?1:(F[2].L[k]?2:0);if(fl&&fl!==CUR){draw(fl);clear()}var c=L[k];
 if(!c){out.className="card mut";out.textContent="Numéro introuvable sur le plan de l’étage 1.";return}
 var cx=c.x+c.w/2,cy=c.y+c.H/2,best=null,bd=1e9;
 ST.forEach(function(t){var e=Math.hypot(t[1]-cx,t[2]-cy);if(e<bd){bd=e;best=t}});
-org=k;var el=document.querySelector('[data-id="'+k+'"]');el.classList.add("sel");
+var isNew=(org!==k)||FORCE;org=k;if(isNew)showAd();var el=document.querySelector('[data-id="'+k+'"]');el.classList.add("sel");
 var nr=document.querySelectorAll(".st");nr.forEach(function(e,i){});
 ST.forEach(function(t){if(t===best)document.querySelectorAll(".st").forEach(function(e){var b=e.getBBox();if(Math.abs(b.x-t[3])<1&&Math.abs(b.y-t[4])<1)e.classList.add("near")})});
 var ty=cy-34,lab="Local "+k;
 pin.innerHTML='<circle cx="'+cx+'" cy="'+cy+'" r="9" fill="#e11d48" stroke="#fff" stroke-width="3"/><rect x="'+(cx-50)+'" y="'+(ty-14)+'" width="100" height="26" rx="13" fill="#e11d48"/><text class="bub" x="'+cx+'" y="'+(ty+4)+'">'+lab+'</text>';
 out.className="card";
-out.innerHTML='<b>'+lab+'</b>'+(N[c.h]?' · <span class="tag" style="background:'+C[c.h]+'">'+N[c.h]+'</span>':'')+'<br>Entrée la plus proche : <b>'+best[0]+'</b> (en bleu sur le plan).';exits(1);
+out.innerHTML='<b>'+lab+'</b> · Étage '+CUR+(N[c.h]?' · <span class="tag" style="background:'+C[c.h]+'">'+N[c.h]+'</span>':'');exits(1);drawRouteFromUser();noteFloor();
 var K=m.getBoundingClientRect().width/1765;
 wrap.scrollTo({left:Math.max(0,(cx-255)*K-wrap.clientWidth/2),top:Math.max(0,(cy-440)*K-wrap.clientHeight/2),behavior:"smooth"})}
-var org=null,VV=[[275,594,918],[785,594,792],[1100,594,918],[1485,594,792],[1820,594,918],[1995,594,918]],YS=[594,792,918],E=[];
+F[1]=floor1();F[2]=floor2();draw(1);var org=null;function mkG(VV,YS){var E=[];
 YS.forEach(function(y){var xs=VV.filter(function(v){return y>=v[1]&&y<=v[2]}).map(function(v){return v[0]});for(var i=1;i<xs.length;i++)E.push([[xs[i-1],y],[xs[i],y]])});
-VV.forEach(function(v){var ys=YS.filter(function(y){return y>=v[1]&&y<=v[2]});for(var i=1;i<ys.length;i++)E.push([[v[0],ys[i-1]],[v[0],ys[i]]])});
-function route(p1,p2){var EE=E.slice();
+VV.forEach(function(v){var ys=YS.filter(function(y){return y>=v[1]&&y<=v[2]});for(var i=1;i<ys.length;i++)E.push([[v[0],ys[i-1]],[v[0],ys[i]]])});return E}
+function route(p1,p2){var EE=GR.slice();
 function sp(p){var b=null,bd=1e9;EE.forEach(function(e,i){var a=e[0],c=e[1],dx=c[0]-a[0],dy=c[1]-a[1],t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1))),x=a[0]+t*dx,y=a[1]+t*dy,dd=Math.hypot(p[0]-x,p[1]-y);if(dd<bd){bd=dd;b={pt:[x,y],i:i}}});var e=EE[b.i];EE.splice(b.i,1);EE.push([e[0],b.pt],[b.pt,e[1]]);return b.pt}
 var s=sp(p1),t=sp(p2),adj={},P={};function k(p){var z=p[0].toFixed(1)+','+p[1].toFixed(1);P[z]=p;return z}
 EE.forEach(function(e){var a=k(e[0]),b=k(e[1]),w=Math.hypot(e[0][0]-e[1][0],e[0][1]-e[1][1]);(adj[a]=adj[a]||[]).push([b,w]);(adj[b]=adj[b]||[]).push([a,w])});
 var ds=k(s),dt=k(t),dist={},prev={},todo={};Object.keys(adj).forEach(function(n){dist[n]=1e9;todo[n]=1});dist[ds]=0;
 while(1){var u=null;for(var n in todo)if(u===null||dist[n]<dist[u])u=n;if(u===null||u===dt)break;delete todo[u];adj[u].forEach(function(a){if(dist[u]+a[1]<dist[a[0]]){dist[a[0]]=dist[u]+a[1];prev[a[0]]=u}})}
 var pts=[],c=dt;while(c){pts.unshift(P[c]);c=prev[c]}return{pts:pts,len:dist[dt]}}
-function exits(a){if(!org){out.className="card mut";out.textContent="Choisissez d’abord une boutique, puis tapez « sortir ».";return}
-var c=L[org],o=[c.x+c.w/2,c.y+c.H/2],R=[];
-ST.forEach(function(t){var r=route(o,[t[1],t[2]]);r.n=t[0];r.t=t;R.push(r)});
-R.sort(function(a,b){return a.len-b.len});
-var g="";R.slice().reverse().forEach(function(r){var best=r===R[0],pts=[o].concat(r.pts,[[r.t[1],r.t[2]]]).map(function(p){return p[0]+','+p[1]}).join(' ');
+var AD_SECONDS=10,FORCE=0,adI=0,adT=null;
+var ADS=[{t:"Votre pub ici",s:"Affichez ici votre boutique, vos offres et vos promotions devant tous les visiteurs du mall.<br>Contactez Sublime Joël :",tel:"655 28 74 98",href:"tel:+237655287498",c:"#1d4ed8"}];
+function showAd(){var a=ADS[adI++%ADS.length],el=document.getElementById("ad"),c=document.getElementById("adc"),n=document.getElementById("adn"),bar=document.getElementById("adi"),s=AD_SECONDS;
+c.style.background=a.c||"#1d4ed8";c.style.padding=a.img?"0":"16px";c.innerHTML=a.img?'<img alt="" src="'+a.img+'">':'<span style="font-size:3rem;line-height:1.1;font-weight:800">'+a.t+'</span><small style="font-weight:600;font-size:1.4rem;line-height:1.3;margin-top:16px">'+(a.s||"")+'</small>'+(a.tel?'<a href="'+a.href+'" style="color:#fff;font-size:2.2rem;font-weight:800;margin-top:12px;text-decoration:underline">'+a.tel+'</a>':"");
+n.textContent=s;el.hidden=false;bar.style.transition="none";bar.style.width="0";void bar.offsetWidth;bar.style.transition="width "+s+"s linear";bar.style.width="100%";
+clearInterval(adT);adT=setInterval(function(){s--;n.textContent=Math.max(s,0);if(s<=0){clearInterval(adT);el.hidden=true}},1000)}
+var RS=3,GX=255,GY=440;
+function gridOf(fl){var f=F[fl];if(f.GD)return f.GD;var W=Math.ceil(1765/RS),H=Math.ceil(500/RS),b=new Uint8Array(W*H);
+function mk(o,v){var x0=Math.max(0,Math.floor((o.x-GX)/RS)),x1=Math.min(W-1,Math.floor((o.x+o.w-GX)/RS)),y0=Math.max(0,Math.floor((o.y-GY)/RS)),y1=Math.min(H-1,Math.floor((o.y+o.H-GY)/RS));for(var y=y0;y<=y1;y++)for(var x=x0;x<=x1;x++)b[y*W+x]=v}
+for(var id in f.L)mk(f.L[id],1);f.DB.forEach(function(o){mk(o,1)});
+var xs=f.VV.map(function(v){return v[0]}),xa=Math.min.apply(0,xs),xb=Math.max.apply(0,xs);
+f.YS.forEach(function(y){mk({x:xa,y:y-4,w:xb-xa,H:8},0)});f.VV.forEach(function(v){mk({x:v[0]-4,y:v[1],w:8,H:v[2]-v[1]},0)});
+var pen=new Float32Array(W*H);for(var y=0;y<H;y++)for(var x=0;x<W;x++){if(b[y*W+x])continue;var n=0;for(var j=-2;j<=2;j++)for(var i=-2;i<=2;i++){var xx=x+i,yy=y+j;if(xx<0||yy<0||xx>=W||yy>=H||b[yy*W+xx])n++}pen[y*W+x]=1+n*.12}
+return f.GD={W:W,H:H,b:b,pen:pen}}
+function ring(g,o,m){var x0=Math.floor((o.x-GX)/RS)-m,x1=Math.floor((o.x+o.w-GX)/RS)+m,y0=Math.floor((o.y-GY)/RS)-m,y1=Math.floor((o.y+o.H-GY)/RS)+m,a=[];for(var y=Math.max(0,y0);y<=Math.min(g.H-1,y1);y++)for(var x=Math.max(0,x0);x<=Math.min(g.W-1,x1);x++)if(!g.b[y*g.W+x])a.push(y*g.W+x);return a}
+function dij(g,src){var W=g.W,N=W*g.H,dist=new Float64Array(N).fill(1e9),prev=new Int32Array(N).fill(-1),done=new Uint8Array(N),h=[];
+function push(d,i){h.push([d,i]);var k=h.length-1;while(k>0){var p=(k-1)>>1;if(h[p][0]<=h[k][0])break;var t=h[p];h[p]=h[k];h[k]=t;k=p}}
+function pop(){var top=h[0],l=h.pop();if(h.length){h[0]=l;var k=0;for(;;){var a=2*k+1,c=a+1,m=k;if(a<h.length&&h[a][0]<h[m][0])m=a;if(c<h.length&&h[c][0]<h[m][0])m=c;if(m==k)break;var t=h[m];h[m]=h[k];h[k]=t;k=m}}return top}
+src.forEach(function(i){dist[i]=0;push(0,i)});
+while(h.length){var t=pop(),d=t[0],i=t[1];if(done[i])continue;done[i]=1;var x=i%W,y=(i-x)/W;
+for(var dy=-1;dy<=1;dy++)for(var dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;var xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=W||yy>=g.H)continue;var j=yy*W+xx;if(g.b[j])continue;if(dx&&dy&&(g.b[y*W+xx]||g.b[yy*W+x]))continue;var nd=d+(dx&&dy?1.414:1)*g.pen[j];if(nd<dist[j]){dist[j]=nd;prev[j]=i;push(nd,j)}}}
+return{dist:dist,prev:prev}}
+function rdp(p,e){if(p.length<3)return p;var a=p[0],b=p[p.length-1],m=0,k=0;for(var i=1;i<p.length-1;i++){var d=Math.abs((b[0]-a[0])*(a[1]-p[i][1])-(a[0]-p[i][0])*(b[1]-a[1]))/(Math.hypot(b[0]-a[0],b[1]-a[1])||1);if(d>m){m=d;k=i}}return m>e?rdp(p.slice(0,k+1),e).slice(0,-1).concat(rdp(p.slice(k),e)):[a,b]}
+function clampTo(o,p){return[Math.max(o.x,Math.min(o.x+o.w,p[0])),Math.max(o.y,Math.min(o.y+o.H,p[1]))]}
+function routes2(c,o){var g=gridOf(CUR),r=dij(g,ring(g,c,1)),R=[];
+ST.forEach(function(t){var box={x:t[3],y:t[4],w:t[5],H:t[6]},cs=ring(g,box,1),bi=-1,bd=1e9;cs.forEach(function(i){if(r.dist[i]<bd){bd=r.dist[i];bi=i}});var x={n:t[0],t:t};
+if(bi<0||bd>=1e8){var q=route(o,[t[1],t[2]]);x.len=q.len+1e5;x.pts=[o].concat(q.pts,[[t[1],t[2]]])}
+else{var pts=[],i=bi;while(i>=0){pts.unshift([GX+(i%g.W+.5)*RS,GY+(Math.floor(i/g.W)+.5)*RS]);i=r.prev[i]}
+pts=rdp(pts,3);pts.unshift(clampTo(c,pts[0]));pts.push(clampTo(box,pts[pts.length-1]));x.len=bd;x.pts=pts}
+R.push(x)});return R}
+function stairs(){if(!org){document.querySelectorAll(".st.near").forEach(function(e){e.classList.remove("near")});var nm=ST.filter(function(t){return t[0]!=="E1"});document.querySelectorAll(".st").forEach(function(e){var b=e.getBBox();nm.forEach(function(t){if(Math.abs(b.x-t[3])<1&&Math.abs(b.y-t[4])<1)e.classList.add("near")})});out.className="card";out.innerHTML='<b>Escaliers de l’étage '+CUR+' : '+nm.map(function(t){return t[0]}).join(', ')+'</b> (en bleu sur le plan).<br>Choisissez une boutique, puis tapez « escalier » pour voir le plus proche.';return}exits(0,"st")}
+function exits(a,md){if(!org){out.className="card mut";out.textContent="Choisissez d’abord une boutique, puis tapez « sortir ».";return}
+var c=L[org],o=[c.x+c.w/2,c.y+c.H/2],R=routes2(c,o);
+R.sort(function(a,b){return a.len-b.len});if(md==="st"){R=R.filter(function(r){return r.n!=="E1"}).slice(0,1)}else if(CUR===1){var e1=R.filter(function(r){return r.n==="E1"});if(e1.length)R=e1}else R=R.slice(0,1);document.querySelectorAll(".st.near").forEach(function(e){e.classList.remove("near")});document.querySelectorAll(".st").forEach(function(e){var b=e.getBBox(),t=R[0].t;if(Math.abs(b.x-t[3])<1&&Math.abs(b.y-t[4])<1)e.classList.add("near")});
+var g="";R.slice().reverse().forEach(function(r){var best=r===R[0],pts=r.pts.map(function(p){return p[0]+','+p[1]}).join(' ');
 g+='<polyline points="'+pts+'" fill="none" stroke="'+(best?'#e11d48':'#1d4ed8')+'" stroke-width="'+(best?7:4)+'" stroke-linecap="round" stroke-linejoin="round"'+(best?' stroke-dasharray="1 12"':' stroke-dasharray="10 10" opacity=".75"')+'/>'});
 document.getElementById("rt").innerHTML=g;
-var li='<br><b>Sorties</b> (de la plus proche à la plus éloignée) :<br>'+R.map(function(r,i){return (i+1)+'. <b>'+r.n+'</b>'+(i?'':' (la plus proche, en rouge)')}).join('<br>')+'<br><span class="mut">Itinéraires approximatifs : suivez les couloirs.</span>';if(a){out.insertAdjacentHTML("beforeend",li)}else{out.className="card";out.innerHTML='<b>Local '+org+'</b>'+li}}
+var li='<br><b>'+(md==="st"?'Escalier le plus proche : '+R[0].n:(CUR===1?'Chemin vers la sortie E1':'Chemin vers l’escalier le plus proche : '+R[0].n))+'</b> (pointillés rouges)<br><span class="mut">Itinéraire approximatif : suivez les couloirs.</span>';if(a){out.insertAdjacentHTML("beforeend",li)}else{out.className="card";out.innerHTML='<b>Local '+org+'</b>'+li}}
 function zset(w,fx,fy){var old=m.getBoundingClientRect().width;w=Math.max(wrap.clientWidth,Math.min(4200,w));var r=w/old,sx=wrap.scrollLeft+fx,sy=wrap.scrollTop+fy;m.style.width=w+'px';wrap.scrollLeft=sx*r-fx;wrap.scrollTop=sy*r-fy}
 function zc(f){zset(m.getBoundingClientRect().width*f,wrap.clientWidth/2,wrap.clientHeight/2)}
 document.getElementById('zi').onclick=function(){zc(1.4)};document.getElementById('zo').onclick=function(){zc(1/1.4)};document.getElementById('zf').onclick=function(){zset(0,0,0);wrap.scrollTop=0};
@@ -183,11 +305,40 @@ wrap.addEventListener('touchstart',function(e){if(e.touches.length==2){pd=dist(e
 wrap.addEventListener('touchmove',function(e){if(e.touches.length==2&&pd){e.preventDefault();var b=wrap.getBoundingClientRect(),a=e.touches[0],c=e.touches[1];zset(pw*dist(e)/pd,(a.clientX+c.clientX)/2-b.left,(a.clientY+c.clientY)/2-b.top)}},{passive:false});
 wrap.addEventListener('touchend',function(e){if(e.touches.length<2)pd=0});
 wrap.addEventListener('wheel',function(e){if(e.ctrlKey){e.preventDefault();var b=wrap.getBoundingClientRect();zset(m.getBoundingClientRect().width*(e.deltaY<0?1.1:.9),e.clientX-b.left,e.clientY-b.top)}},{passive:false});
-q.addEventListener("input",search);
-m.addEventListener("click",function(e){var id=e.target.getAttribute&&e.target.getAttribute("data-id");if(id){q.value=id;search()}});
+var tm;q.addEventListener("input",function(){clearTimeout(tm);tm=setTimeout(search,600)});
+/* ===== Ma position : point bleu, cap et pas ===== */
+var userPosition=null,locMode=0,tracking=false,oriOn=false,hdg=null,hOff=0,steps=0,stepsSince=0,anchor=null,evCount=0,gA=9.81,sm=0,peaked=false,lastStep=0,wl=null,statT=null,urT=0,drawT=0,STEP_U=10;
+try{var sv=parseFloat(localStorage.getItem("stepU"));if(sv>2&&sv<40)STEP_U=sv}catch(e){}
+var LH=document.getElementById("lochelp"),LS=document.getElementById("locstat"),BS=document.getElementById("setloc"),BT=document.getElementById("trackloc"),BR=document.getElementById("resetloc");
+function svgPt(e){var pt=m.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;var p=pt.matrixTransform(m.getScreenCTM().inverse());return{x:p.x,y:p.y}}
+function planHdg(){return(hdg===null||hdg===undefined)?null:(hdg+hOff+720)%360}
+function walkF(fl,x,y){var g=gridOf(fl),cx=Math.floor((x-GX)/RS),cy=Math.floor((y-GY)/RS);if(cx<0||cy<0||cx>=g.W||cy>=g.H)return false;return !g.b[cy*g.W+cx]}
+function freeNear(g,x,y){var cx=Math.floor((x-GX)/RS),cy=Math.floor((y-GY)/RS);for(var r=0;r<=14;r++){for(var dy=-r;dy<=r;dy++)for(var dx=-r;dx<=r;dx++){if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue;var xx=cx+dx,yy=cy+dy;if(xx<0||yy<0||xx>=g.W||yy>=g.H)continue;if(!g.b[yy*g.W+xx])return yy*g.W+xx}}return -1}
+function drawUserLocation(){var g=document.getElementById("userloc");if(!g)return;if(!userPosition||userPosition.floor!==CUR){g.innerHTML="";return}var x=userPosition.x,y=userPosition.y,h=planHdg(),cone="";if(h!==null){var a=h*Math.PI/180,r=46,w=.55;cone='<path d="M'+x+','+y+' L'+(x+Math.sin(a-w)*r)+','+(y-Math.cos(a-w)*r)+' L'+(x+Math.sin(a+w)*r)+','+(y-Math.cos(a+w)*r)+' Z" fill="#2563eb" opacity=".3"/>'}g.innerHTML=cone+'<circle cx="'+x+'" cy="'+y+'" r="22" fill="#2563eb" opacity=".18"/><circle cx="'+x+'" cy="'+y+'" r="10" fill="#2563eb" stroke="#fff" stroke-width="4"/>'}
+function drawRouteFromUser(){var ur=document.getElementById("ur");if(!ur)return;ur.innerHTML="";if(!userPosition||!org||userPosition.floor!==CUR||!L[org])return;var g=gridOf(CUR),s=freeNear(g,userPosition.x,userPosition.y);if(s<0)return;var r=dij(g,[s]),box=L[org],bi=-1,bd=1e9;ring(g,{x:box.x,y:box.y,w:box.w,H:box.H},1).forEach(function(i){if(r.dist[i]<bd){bd=r.dist[i];bi=i}});if(bi<0||bd>=1e8)return;var pts=[],i=bi;while(i>=0){pts.unshift([GX+(i%g.W+.5)*RS,GY+(Math.floor(i/g.W)+.5)*RS]);i=r.prev[i]}pts=rdp(pts,3);pts.unshift([userPosition.x,userPosition.y]);pts.push(clampTo(box,pts[pts.length-1]));ur.innerHTML='<polyline points="'+pts.map(function(p){return p[0]+","+p[1]}).join(" ")+'" fill="none" stroke="#2563eb" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 13"/>'}
+function refreshUR(){var n=Date.now();if(n-urT<700)return;urT=n;drawRouteFromUser()}
+function noteFloor(){if(userPosition&&org&&userPosition.floor!==CUR)out.insertAdjacentHTML("beforeend",'<br><b style="color:#2563eb">Vous êtes à l’étage '+userPosition.floor+' : montez ou descendez par un escalier (E2 à E6) pour rejoindre l’étage '+CUR+'.</b>')}
+function askPerm(){return new Promise(function(res){try{var jobs=[];if(typeof DeviceMotionEvent!=="undefined"&&typeof DeviceMotionEvent.requestPermission==="function")jobs.push(DeviceMotionEvent.requestPermission());if(typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function")jobs.push(DeviceOrientationEvent.requestPermission());Promise.all(jobs).then(function(r){res(r.every(function(x){return x==="granted"}))}).catch(function(){res(false)})}catch(e){res(false)}})}
+function onOri(e){if(typeof e.webkitCompassHeading==="number"){hdg=e.webkitCompassHeading}else{if(e.alpha===null||e.alpha===undefined)return;var k=Math.PI/180,a=e.alpha*k,b=(e.beta||0)*k,g=(e.gamma||0)*k,cZ=Math.cos(a),sZ=Math.sin(a),cX=Math.cos(b),sX=Math.sin(b),cY=Math.cos(g),sY=Math.sin(g),vx,vy;if(Math.abs(e.beta||0)>50){vx=-cZ*sY-sZ*sX*cY;vy=-sZ*sY+cZ*sX*cY}else{vx=-sZ*cX;vy=cZ*cX}if(Math.hypot(vx,vy)<.12)return;hdg=(Math.atan2(vx,vy)*180/Math.PI+360)%360}var n=Date.now();if(userPosition&&n-drawT>150){drawT=n;drawUserLocation()}}
+function startOri(){if(oriOn)return;oriOn=true;if("ondeviceorientationabsolute" in window)window.addEventListener("deviceorientationabsolute",onOri,true);else window.addEventListener("deviceorientation",onOri,true)}
+function doStep(){steps++;stepsSince++;var h=planHdg();if(h===null||!userPosition)return;var a=h*Math.PI/180,dx=Math.sin(a)*STEP_U,dy=-Math.cos(a)*STEP_U,x=userPosition.x,y=userPosition.y,fl=userPosition.floor,inside=!walkF(fl,x,y),nx=x+dx,ny=y+dy;if(inside||walkF(fl,nx,ny)){x=nx;y=ny}else if(walkF(fl,x+dx,y)){x+=dx}else if(walkF(fl,x,y+dy)){y+=dy}x=Math.max(260,Math.min(2010,x));y=Math.max(445,Math.min(932,y));userPosition.x=x;userPosition.y=y;drawUserLocation();refreshUR()}
+function onMot(e){evCount++;var a=e.accelerationIncludingGravity;if(!a||a.x===null||a.x===undefined)return;var mg=Math.sqrt(a.x*a.x+a.y*a.y+a.z*a.z);gA=gA*.97+mg*.03;sm=sm*.6+(mg-gA)*.4;var n=Date.now();if(!peaked&&sm>1&&n-lastStep>320){peaked=true;lastStep=n;doStep()}else if(peaked&&sm<.3){peaked=false}}
+function updStat(){LS.textContent="Pas : "+steps+" · Cap : "+(planHdg()===null?"—":Math.round(planHdg())+"°")+" · Capteur : "+(evCount?"OK":"aucun signal")}
+function stopTrack(){tracking=false;window.removeEventListener("devicemotion",onMot);clearInterval(statT);LS.textContent="";try{if(wl){wl.release();wl=null}}catch(e){}BT.textContent="▶ Suivre mes pas";BT.classList.remove("loc-stop")}
+function startTrack(){if(tracking)return;askPerm().then(function(ok){if(!ok){LH.textContent="Autorisation refusée. Autorisez l’accès aux capteurs de mouvement pour ce site, puis réessayez.";return}startOri();tracking=true;evCount=0;steps=0;stepsSince=0;gA=9.81;sm=0;peaked=false;window.addEventListener("devicemotion",onMot);BT.textContent="■ Arrêter le suivi";BT.classList.add("loc-stop");LH.textContent="Suivi actif : marchez normalement, téléphone devant vous, écran allumé. Touchez « Ma position » pour recaler le point bleu.";try{if(navigator.wakeLock)navigator.wakeLock.request("screen").then(function(l){wl=l}).catch(function(){})}catch(e){}clearInterval(statT);statT=setInterval(updStat,500);setTimeout(function(){if(tracking&&evCount===0)LH.textContent="Aucun signal des capteurs. Ouvrez le site dans Chrome (pas dans une autre application), puis ⋮ → Paramètres → Paramètres des sites → Capteurs de mouvement → Autoriser."},3000)})}
+BS.onclick=function(){askPerm().then(function(ok){if(ok)startOri()});if(locMode===2){locMode=0;BS.textContent="📍 Ma position";BS.classList.remove("loc-on");LH.textContent="Position enregistrée. Lancez « Suivre mes pas » si vous voulez que le point bleu avance quand vous marchez.";return}locMode=1;BS.textContent="Touchez où vous êtes…";BS.classList.add("loc-on");LH.textContent="Touchez sur le plan l’endroit exact où vous vous trouvez."};
+BT.onclick=function(){if(tracking){stopTrack();LH.textContent="Suivi arrêté.";return}if(!userPosition){LH.textContent="Définissez d’abord votre position : touchez « Ma position », puis le plan.";return}startTrack()};
+BR.onclick=function(){stopTrack();userPosition=null;anchor=null;locMode=0;BS.textContent="📍 Ma position";BS.classList.remove("loc-on");drawUserLocation();var u=document.getElementById("ur");if(u)u.innerHTML="";LH.textContent="Position effacée."};
+m.addEventListener("click",function(e){if(locMode){var p=svgPt(e);if(locMode===1){if(anchor&&anchor.floor===CUR&&stepsSince>=8){var sl=Math.hypot(p.x-anchor.x,p.y-anchor.y)/stepsSince;if(sl>2&&sl<40){STEP_U=.5*STEP_U+.5*sl;try{localStorage.setItem("stepU",String(STEP_U))}catch(er){}}}userPosition={x:p.x,y:p.y,floor:CUR};anchor={x:p.x,y:p.y,floor:CUR};stepsSince=0;locMode=2;BS.textContent="Passer cette étape";LH.textContent="Important pour que le point bleu avance dans le bon sens : touchez un point du plan dans la direction où vous regardez (par exemple le bout du couloir devant vous). Sinon, touchez « Passer cette étape ».";drawUserLocation();drawRouteFromUser();return}if(locMode===2){if(hdg!==null&&hdg!==undefined&&userPosition){var ang=Math.atan2(p.x-userPosition.x,-(p.y-userPosition.y))*180/Math.PI;hOff=(ang-hdg+720)%360;LH.textContent="Cap réglé. Touchez « Suivre mes pas » puis marchez."}else{LH.textContent="Aucun cap reçu du téléphone (capteurs non autorisés). Le point bleu ne pourra pas suivre vos pas, mais votre position reste affichée."}locMode=0;BS.textContent="📍 Ma position";BS.classList.remove("loc-on");drawUserLocation();return}}var id=e.target.getAttribute&&e.target.getAttribute("data-id");if(id){q.value=id;FORCE=1;search();FORCE=0}});
+
+document.querySelectorAll("#tabs .tab").forEach(function(b){b.onclick=function(){org=null;draw(+b.dataset.f);clear();q.value="";out.className="card mut";out.textContent="Étage "+b.dataset.f+" : saisissez un numéro pour voir son emplacement."}});
 </script>
 <script>
-if("serviceWorker" in navigator){window.addEventListener("load",function(){try{navigator.serviceWorker.register("sw.js")}catch(e){}})}
+var SITE_V="2026-12-01-1";
+function chkV(){var a=document.getElementById("ad");if((a&&!a.hidden)||(typeof tracking!=="undefined"&&tracking))return;fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==SITE_V)location.reload()}).catch(function(){})}
+document.addEventListener("visibilitychange",function(){if(!document.hidden)chkV()});
+setInterval(chkV,300000);
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("service-worker.js").catch(function(){})})}
 </script>
 </body>
 </html>
