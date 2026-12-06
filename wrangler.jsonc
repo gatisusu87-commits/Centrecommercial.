@@ -1,0 +1,8 @@
+{
+  "name": "centrecommercial",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "mall", "database_id": "848b4e52-f813-46e0-b0a4-4d67dd48e5ab" }],
+  "vars": { "ADMIN_WA": "237655287498" }
+}
