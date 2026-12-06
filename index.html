@@ -8,9 +8,6 @@
 <meta property="og:title" content="MALL – Centre commercial">
 <meta property="og:description" content="Plan du centre commercial : trouvez une boutique et le chemin vers les sorties.">
 <meta name="theme-color" content="#1d4ed8">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link rel="icon" href="icon-192.png">
 <title>MALL – Centre commercial</title>
 <style>
 :root{--bg:#fafaf7;--card:#fff;--tx:#1f2328;--mut:#6b7280;--bd:#8a8f94;--acc:#1d4ed8;--stl:#d9d9d2;
@@ -28,15 +25,8 @@ input{width:100%;padding:14px;font-size:1.1rem;border:1.5px solid var(--bd);bord
 input:focus{outline:2px solid var(--acc);border-color:transparent}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-top:12px}
 .tag{display:inline-block;padding:2px 10px;border-radius:99px;color:#111;font-weight:600}
-.mut{color:var(--mut);font-size:.85rem}.notice{margin-top:12px;padding:12px 14px;border-radius:12px;background:#fff3cd;color:#5c4400;border:1px solid #f0c36d;font-size:1rem}.bt{margin-top:8px;padding:10px 14px;border:0;border-radius:10px;background:var(--acc);color:#fff;font:600 1rem system-ui,sans-serif;cursor:pointer}#rt,#ur,#userloc{pointer-events:none}.loc-controls{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}.loc-controls .bt{margin:0;flex:1;min-width:120px}.bt.loc-on{background:#0f766e}.bt.loc-stop{background:#b91c1c}.tab.on{background:var(--tx);color:var(--bg)}
-#ad{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:20px;padding-top:calc(20px + env(safe-area-inset-top,0px))}
-#ad[hidden]{display:none}
-.adb{background:var(--card);color:var(--tx);border-radius:16px;max-width:420px;width:100%;padding:18px;text-align:center}
-.adt{font-size:.75rem;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
-#adc{min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px;margin:10px 0;padding:16px;color:#fff;font-weight:700;font-size:1.3rem}
-#adc img{max-width:100%;max-height:60vh;border-radius:12px;display:block}
-.adp{margin:6px 0 10px;font-size:.95rem}
-.adbar{height:6px;background:var(--bd);border-radius:3px;overflow:hidden}.adbar i{display:block;height:100%;width:0;background:var(--acc)}.zb{display:flex;gap:8px;margin-bottom:8px}.bt.z{margin:0;flex:1;padding:8px 12px;font-size:1.1rem}
+.mut{color:var(--mut);font-size:.85rem}.notice{margin-top:12px;padding:12px 14px;border-radius:12px;background:#fff3cd;color:#5c4400;border:1px solid #f0c36d;font-size:1rem}.bt{margin-top:8px;padding:10px 14px;border:0;border-radius:10px;background:var(--acc);color:#fff;font:600 1rem system-ui,sans-serif;cursor:pointer}#rt,#ur,#userloc,#hl2{pointer-events:none}.lab{display:block;font-weight:700;margin:12px 0 6px}.loc-controls{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}.loc-controls .bt{margin:0;flex:1;min-width:120px}.bt.loc-on{background:#0f766e}.bt.loc-stop{background:#b91c1c}.tab.on{background:var(--tx);color:var(--bg)}
+.zb{display:flex;gap:8px;margin-bottom:8px}.bt.z{margin:0;flex:1;padding:8px 12px;font-size:1.1rem}
 #wrap{touch-action:pan-x pan-y;overflow:auto;max-height:70vh;border-radius:10px;-webkit-overflow-scrolling:touch;background:#fff}
 svg{display:block;width:1600px;height:auto;background:#fff}
 .gris{fill:var(--gris)}.jaune{fill:var(--jaune)}.vert{fill:var(--vert)}.bleu{fill:var(--bleu)}.stl{fill:var(--stl)}
@@ -52,31 +42,44 @@ svg text{fill:#111;font-family:system-ui,sans-serif;text-anchor:middle;pointer-e
 .co{font-size:11px;font-style:italic;fill:#555}
 svg .st.near+text{fill:#fff}
 svg .bub{fill:#fff;font-weight:700;font-size:17px}
+[hidden]{display:none!important}main{padding-bottom:90px}
+#nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px);z-index:20}
+#nav button{flex:1;border:0;background:none;color:var(--mut);font:1.3rem system-ui;padding:8px 0;display:flex;flex-direction:column;align-items:center;cursor:pointer}#nav button span{font:600 .75rem system-ui}#nav button.on{color:var(--acc)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0}.chip{flex:none;padding:6px 12px;border-radius:99px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:600 .85rem system-ui}.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ad{background:var(--card);border:1px solid var(--bd);border-radius:12px;overflow:hidden;cursor:pointer}.ad img{width:100%;aspect-ratio:1;object-fit:cover;background:var(--stl);display:block}.ad>div{padding:8px}.pr{font-weight:700}
+#v-vente input,#v-vente select,#v-vente textarea{margin-top:8px}select,textarea{width:100%;padding:12px;font-size:1rem;border:1.5px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx)}a.bt{display:inline-block;text-decoration:none}.err{color:#dc2626;margin-top:8px}
 </style>
 </head>
 <body>
-<div id="ad" hidden role="dialog" aria-label="Publicité"><div class="adb"><span class="adt">Publicité</span><div id="adc"></div><div class="adp">Votre résultat dans <b id="adn">10</b> s</div><div class="adbar"><i id="adi"></i></div></div></div>
 <main>
+<div id="v-plan">
 <h1>MALL – Centre commercial</h1>
-<p class="sub">Étages 1 et 2 · tapez un numéro (ex. 1062, 2062, A45 ou B45) ou touchez un local. Puis tapez « escalier » ou « sortir » pour voir le chemin</p>
+<p class="sub">Étapes : 1) indiquez le numéro de la boutique devant laquelle vous êtes ; 2) tapez où vous allez : numéro de local (ex. 1062, 2062, A45, B45), « entrée », « escalier », « sortie » ou « WC »</p>
 <div class="zb" id="tabs"><button class="bt z tab on" data-f="1">Étage 1</button><button class="bt z tab" data-f="2">Étage 2</button></div>
-<input id="q" placeholder="Numéro de local" autocomplete="off">
+<label class="lab" for="posq">📍 Où êtes-vous ?</label>
+<input id="posq" placeholder="Numéro de la boutique devant vous (ex. 1047)" autocomplete="off">
+<div id="posmsg" class="mut"></div>
+<label class="lab" for="q">🔎 Où allez-vous ?</label>
+<input id="q" placeholder="Numéro de local, entrée, escalier, sortie, WC…" autocomplete="off">
 <div id="out" class="card mut">Saisissez un numéro pour voir son emplacement sur le plan.</div>
 <div class="notice"><b>Notez bien :</b> tous les escaliers qui descendent mènent à la sortie.</div>
 <div class="card"><div class="loc-controls"><button class="bt" id="setloc">📍 Ma position</button><button class="bt" id="trackloc">▶ Suivre mes pas</button><button class="bt" id="resetloc" style="background:#64748b">Effacer</button></div><p class="mut" id="lochelp">Pour voir où vous êtes : touchez « Ma position », puis touchez sur le plan l’endroit où vous vous trouvez. Ensuite « Suivre mes pas » fait avancer le point bleu quand vous marchez.</p><p class="mut" id="locstat"></p><div class="zb"><button class="bt z" id="zo" aria-label="Réduire">−</button><button class="bt z" id="zf">Tout voir</button><button class="bt z" id="zi" aria-label="Agrandir">+</button></div><div id="wrap"><svg id="m" viewBox="255 440 1765 500" role="img" aria-label="Plan de l’étage"></svg></div>
 <p class="mut" style="margin:8px 0 0">Pincez avec deux doigts (ou touchez − et +) pour réduire ou agrandir le plan, faites-le glisser pour le parcourir. E1 à E6 = entrées et escaliers de l’étage.</p></div>
 <p class="mut" style="font-size:.9rem;text-align:center">Créé par Sublime Joël</p>
+</div>
+<div id="v-vente" hidden></div>
 </main>
+<nav id="nav"><button class="on" data-t="plan">📍<span>Plan</span></button><button data-t="vente">🛍️<span>Vente</span></button></nav>
 <script>
 function floor1(){
 var T={a:function(x,y){return[182+.361*x,425+.334*y]},b:function(x,y){return[817+.326*x,377+.354*y]},c:function(x,y){return[1381+.31*x,439+.319*y]}};
-var L={},D="",ST=[],DB=[];
+var L={},D="",ST=[],DB=[],WL=[];
 function P(t,x0,y0,x1,y1){var p=T[t](x0,y0),q=T[t](x1,y1);return{x:p[0],y:p[1],w:q[0]-p[0],H:q[1]-p[1]}}
 function r(t,h,id,x0,y0,x1,y1){var o=P(t,x0,y0,x1,y1);o.h=h;L[id]=o}
 function g(t,h,x0,y0,x1,y1,c,ids){var n=Math.ceil(ids.length/c),w=(x1-x0)/c,H=(y1-y0)/n;ids.forEach(function(id,i){var cx=i%c,cy=Math.floor(i/c);if(id)r(t,h,id,x0+cx*w,y0+cy*H,x0+(cx+1)*w,y0+(cy+1)*H)})}
 function row(t,h,y0,y1,l){l.forEach(function(e){r(t,h,e[0],e[1],y0,e[2],y1)})}
 function A(a,b){var o=[];for(var i=a;i<=b;i++)o.push("A"+i);return o}
-function d(t,cls,x0,y0,x1,y1,txt,tc){var o=P(t,x0,y0,x1,y1);if(cls.indexOf("hl")<0)DB.push(o);D+='<rect class="'+cls+'" x="'+o.x+'" y="'+o.y+'" width="'+o.w+'" height="'+o.H+'"/>';if(txt)D+='<text class="'+(tc||"b")+'" x="'+(o.x+o.w/2)+'" y="'+(o.y+o.H/2+6)+'">'+txt+'</text>';return o}
+function d(t,cls,x0,y0,x1,y1,txt,tc){var o=P(t,x0,y0,x1,y1);if(cls.indexOf("hl")<0)DB.push(o);if(cls==="wc")WL.push(o);D+='<rect class="'+cls+'" x="'+o.x+'" y="'+o.y+'" width="'+o.w+'" height="'+o.H+'"/>';if(txt)D+='<text class="'+(tc||"b")+'" x="'+(o.x+o.w/2)+'" y="'+(o.y+o.H/2+6)+'">'+txt+'</text>';return o}
 // ===== GRIS (ouest)
 g("a","gris",300,75,650,350,2,["1092","1094","1093","1095"]);
 g("a","gris",795,90,965,355,1,["1096","1097"]);
@@ -147,16 +150,16 @@ S("Escalier","a",665,85,780,230);S("Ascenseur","a",1555,1145,1665,1375);S("Ascen
 (function(){var a=[];for(var x=330;x<=1950;x+=150){a.push([x,594],[x+70,792])}for(var x=400;x<=1900;x+=200)a.push([x,918]);return a})().forEach(function(p){D+='<text class="co" x="'+p[0]+'" y="'+p[1]+'">Couloir</text>'});
 [[275,650],[275,780],[275,880],[785,650],[785,760],[775,860],[1100,650],[1100,760],[1100,860],[1485,650],[1485,760],[1485,860],[1092,850]].forEach(function(p){D+='<text class="co" transform="rotate(-90 '+p[0]+' '+p[1]+')" x="'+p[0]+'" y="'+p[1]+'">Couloir</text>'});
 
-return{L:L,D:D,ST:ST,DB:DB,VV:[[275,594,918],[795,594,918],[645,792,918],[1100,594,918],[1485,594,792],[1820,594,918],[1995,594,918]],YS:[594,792,918]}}
+return{L:L,D:D,ST:ST,DB:DB,WL:WL,VV:[[275,594,918],[795,594,918],[645,792,918],[1100,594,918],[1485,594,792],[1820,594,918],[1995,594,918]],YS:[594,792,918]}}
 function floor2(){
 var T={o:function(x,y){return[258+(x-75)*.839,455+(y-545)*.78]}};
-var L={},D="",ST=[],DB=[];
+var L={},D="",ST=[],DB=[],WL=[];
 function P(t,x0,y0,x1,y1){var p=T[t](x0,y0),q=T[t](x1,y1);return{x:p[0],y:p[1],w:q[0]-p[0],H:q[1]-p[1]}}
 function r(t,h,id,x0,y0,x1,y1){var o=P(t,x0,y0,x1,y1);o.h=h;L[id]=o}
 function g(t,h,x0,y0,x1,y1,c,ids){var n=Math.ceil(ids.length/c),w=(x1-x0)/c,H=(y1-y0)/n;ids.forEach(function(id,i){var cx=i%c,cy=Math.floor(i/c);if(id)r(t,h,id,x0+cx*w,y0+cy*H,x0+(cx+1)*w,y0+(cy+1)*H)})}
 function row(t,h,y0,y1,l){l.forEach(function(e){r(t,h,e[0],e[1],y0,e[2],y1)})}
 function A(a,b){var o=[];for(var i=a;i<=b;i++)o.push("A"+i);return o}
-function d(t,cls,x0,y0,x1,y1,txt,tc){var o=P(t,x0,y0,x1,y1);if(cls.indexOf("hl")<0)DB.push(o);D+='<rect class="'+cls+'" x="'+o.x+'" y="'+o.y+'" width="'+o.w+'" height="'+o.H+'"/>';if(txt)D+='<text class="'+(tc||"b")+'" x="'+(o.x+o.w/2)+'" y="'+(o.y+o.H/2+6)+'">'+txt+'</text>';return o}
+function d(t,cls,x0,y0,x1,y1,txt,tc){var o=P(t,x0,y0,x1,y1);if(cls.indexOf("hl")<0)DB.push(o);if(cls==="wc")WL.push(o);D+='<rect class="'+cls+'" x="'+o.x+'" y="'+o.y+'" width="'+o.w+'" height="'+o.H+'"/>';if(txt)D+='<text class="'+(tc||"b")+'" x="'+(o.x+o.w/2)+'" y="'+(o.y+o.H/2+6)+'">'+txt+'</text>';return o}
 function S(n,t,x0,y0,x1,y1){var e=/^E\d/.test(n),o=d(t,"st",x0,y0,x1,y1,e?(n=="E1"?"Sortie":"Escalier"):n,"sy");if(e){ST.push([n,o.x+o.w/2,o.y+o.H/2,o.x,o.y,o.w,o.H]);D+='<text class="sx en" x="'+(o.x+o.w/2)+'" y="'+(o.y-5)+'">Entrée '+n+'</text>'}}
 function V(x0,y0,x1,y1,nm){var o=d("o","vd",x0,y0,x1,y1,nm,"b");D+='<text class="sx" x="'+(o.x+o.w/2)+'" y="'+(o.y+o.H/2+30)+'">Vide sur étage 1</text>'}
 var VV2=[[270,580,915],[688,580,915],[820,580,915],[1139,580,915],[1244,580,771],[1479,580,771],[1860,580,915],[2003,580,915]];
@@ -221,7 +224,7 @@ S("Escalier","o",290,555,365,605);S("E5","o",455,868,553,935);S("E4","o",750,848
 S("Ascenseur","o",700,983,745,1090);S("Ascenseur","o",1550,978,1598,1095);
 (function(){var a=[];for(var x=330;x<=1950;x+=150){a.push([x,581],[x+70,771])}for(var x=400;x<=1900;x+=200)a.push([x,915]);a.forEach(function(p){D+='<text class="co" x="'+p[0]+'" y="'+p[1]+'">Couloir</text>'});
 VV2.forEach(function(v){[650,720,820,870].forEach(function(y){if(y>v[1]&&y<v[2])D+='<text class="co" transform="rotate(-90 '+v[0]+' '+y+')" x="'+v[0]+'" y="'+y+'">Couloir</text>'})})})();
-return{L:L,D:D,ST:ST,DB:DB,VV:VV2,YS:[580,771,915]}}
+return{L:L,D:D,ST:ST,DB:DB,WL:WL,VV:VV2,YS:[580,771,915]}}
 // ===== Cases + numéros
 var m=document.getElementById("m"),CUR=1,L,ST,GR=[],F={};
 function draw(fl){CUR=fl;L=F[fl].L;ST=F[fl].ST;GR=F[fl].G||(F[fl].G=mkG(F[fl].VV,F[fl].YS));var D=F[fl].D,s="",txt="";
@@ -230,17 +233,17 @@ s+='<rect class="c '+cl+'" data-id="'+id+'" x="'+c.x+'" y="'+c.y+'" width="'+c.w
 var fh=Math.min((c.w-3)/(.6*n),c.H*.7,15),fv=Math.min((c.H-3)/(.6*n),c.w*.7,15),cx=c.x+c.w/2,cy=c.y+c.H/2;
 if(fh>=fv&&fh>=6)txt+='<text class="l" style="font-size:'+fh+'px" x="'+cx+'" y="'+(cy+fh*.35)+'">'+id+'</text>';
 else if(fv>=6)txt+='<text class="l" style="font-size:'+fv+'px" transform="rotate(-90 '+cx+' '+cy+')" x="'+cx+'" y="'+(cy+fv*.35)+'">'+id+'</text>'}
-m.innerHTML=D+s+txt+'<g id="rt"></g><g id="ur"></g><g id="pin"></g><g id="userloc"></g>';pin=document.getElementById("pin");drawUserLocation();document.querySelectorAll("#tabs .tab").forEach(function(b){b.classList.toggle("on",+b.dataset.f===fl)})}
+m.innerHTML=D+s+txt+'<g id="hl2"></g><g id="rt"></g><g id="ur"></g><g id="pin"></g><g id="userloc"></g>';pin=document.getElementById("pin");drawUserLocation();document.querySelectorAll("#tabs .tab").forEach(function(b){b.classList.toggle("on",+b.dataset.f===fl)})}
 var N={gris:"Hall Gris",jaune:"Hall Jaune",vert:"Hall Vert",bleu:"Hall Bleu",stl:""},C={gris:"var(--gris)",jaune:"var(--jaune)",vert:"var(--vert)",bleu:"var(--bleu)"};
 var q=document.getElementById("q"),out=document.getElementById("out"),pin=document.getElementById("pin"),wrap=document.getElementById("wrap");
-function clear(){document.getElementById("rt").innerHTML="";var _u=document.getElementById("ur");if(_u)_u.innerHTML="";pin.innerHTML="";document.querySelectorAll(".sel,.near").forEach(function(e){e.classList.remove("sel","near")})}
-function search(){var v=q.value.trim().toUpperCase().replace(/\s/g,"");if(v&&("SORTIES".indexOf(v)===0||"SORTIR".indexOf(v)===0||"ESCALIERS".indexOf(v)===0)){if("ESCALIERS".indexOf(v)===0){if(v.length>=8)stairs()}else if(v.length>=6)exits();return}clear();
+function clear(){document.getElementById("rt").innerHTML="";var _h=document.getElementById("hl2");if(_h)_h.innerHTML="";var _u=document.getElementById("ur");if(_u)_u.innerHTML="";pin.innerHTML="";document.querySelectorAll(".sel,.near").forEach(function(e){e.classList.remove("sel","near")})}
+function search(){var v=q.value.trim().toUpperCase().replace(/\s/g,"");var vn=v.normalize?v.normalize("NFD").replace(/[\u0300-\u036f]/g,""):v;if(vn&&("WC".indexOf(vn)===0||"TOILETTES".indexOf(vn)===0)){if(vn==="WC"||vn.length>=5)toilets();return}if(vn&&"ENTREES".indexOf(vn)===0){if(vn.length>=5)entrances();return}if(v&&("SORTIES".indexOf(v)===0||"SORTIR".indexOf(v)===0||"ESCALIERS".indexOf(v)===0)){if("ESCALIERS".indexOf(v)===0){if(v.length>=8)stairs()}else if(v.length>=6)exits();return}clear();
 if(!v){out.className="card mut";out.textContent="Saisissez un numéro pour voir son emplacement sur le plan.";return}
 var k=/^[AB]\d+$/.test(v)?v[0]+(+v.slice(1)):(/^\d+$/.test(v)?String(+v):v),fl=F[1].L[k]?1:(F[2].L[k]?2:0);if(fl&&fl!==CUR){draw(fl);clear()}var c=L[k];
 if(!c){out.className="card mut";out.textContent="Numéro introuvable sur le plan de l’étage 1.";return}
 var cx=c.x+c.w/2,cy=c.y+c.H/2,best=null,bd=1e9;
 ST.forEach(function(t){var e=Math.hypot(t[1]-cx,t[2]-cy);if(e<bd){bd=e;best=t}});
-var isNew=(org!==k)||FORCE;org=k;if(isNew)showAd();var el=document.querySelector('[data-id="'+k+'"]');el.classList.add("sel");
+org=k;var el=document.querySelector('[data-id="'+k+'"]');el.classList.add("sel");
 var nr=document.querySelectorAll(".st");nr.forEach(function(e,i){});
 ST.forEach(function(t){if(t===best)document.querySelectorAll(".st").forEach(function(e){var b=e.getBBox();if(Math.abs(b.x-t[3])<1&&Math.abs(b.y-t[4])<1)e.classList.add("near")})});
 var ty=cy-34,lab="Local "+k;
@@ -260,11 +263,6 @@ var ds=k(s),dt=k(t),dist={},prev={},todo={};Object.keys(adj).forEach(function(n)
 while(1){var u=null;for(var n in todo)if(u===null||dist[n]<dist[u])u=n;if(u===null||u===dt)break;delete todo[u];adj[u].forEach(function(a){if(dist[u]+a[1]<dist[a[0]]){dist[a[0]]=dist[u]+a[1];prev[a[0]]=u}})}
 var pts=[],c=dt;while(c){pts.unshift(P[c]);c=prev[c]}return{pts:pts,len:dist[dt]}}
 var AD_SECONDS=10,FORCE=0,adI=0,adT=null;
-var ADS=[{t:"Votre pub ici",s:"Affichez ici votre boutique, vos offres et vos promotions devant tous les visiteurs du mall.<br>Contactez Sublime Joël :",tel:"655 28 74 98",href:"tel:+237655287498",c:"#1d4ed8"}];
-function showAd(){var a=ADS[adI++%ADS.length],el=document.getElementById("ad"),c=document.getElementById("adc"),n=document.getElementById("adn"),bar=document.getElementById("adi"),s=AD_SECONDS;
-c.style.background=a.c||"#1d4ed8";c.style.padding=a.img?"0":"16px";c.innerHTML=a.img?'<img alt="" src="'+a.img+'">':'<span style="font-size:3rem;line-height:1.1;font-weight:800">'+a.t+'</span><small style="font-weight:600;font-size:1.4rem;line-height:1.3;margin-top:16px">'+(a.s||"")+'</small>'+(a.tel?'<a href="'+a.href+'" style="color:#fff;font-size:2.2rem;font-weight:800;margin-top:12px;text-decoration:underline">'+a.tel+'</a>':"");
-n.textContent=s;el.hidden=false;bar.style.transition="none";bar.style.width="0";void bar.offsetWidth;bar.style.transition="width "+s+"s linear";bar.style.width="100%";
-clearInterval(adT);adT=setInterval(function(){s--;n.textContent=Math.max(s,0);if(s<=0){clearInterval(adT);el.hidden=true}},1000)}
 var RS=3,GX=255,GY=440;
 function gridOf(fl){var f=F[fl];if(f.GD)return f.GD;var W=Math.ceil(1765/RS),H=Math.ceil(500/RS),b=new Uint8Array(W*H);
 function mk(o,v){var x0=Math.max(0,Math.floor((o.x-GX)/RS)),x1=Math.min(W-1,Math.floor((o.x+o.w-GX)/RS)),y0=Math.max(0,Math.floor((o.y-GY)/RS)),y1=Math.min(H-1,Math.floor((o.y+o.H-GY)/RS));for(var y=y0;y<=y1;y++)for(var x=x0;x<=x1;x++)b[y*W+x]=v}
@@ -325,20 +323,91 @@ function doStep(){steps++;stepsSince++;var h=planHdg();if(h===null||!userPositio
 function onMot(e){evCount++;var a=e.accelerationIncludingGravity;if(!a||a.x===null||a.x===undefined)return;var mg=Math.sqrt(a.x*a.x+a.y*a.y+a.z*a.z);gA=gA*.97+mg*.03;sm=sm*.6+(mg-gA)*.4;var n=Date.now();if(!peaked&&sm>1&&n-lastStep>320){peaked=true;lastStep=n;doStep()}else if(peaked&&sm<.3){peaked=false}}
 function updStat(){LS.textContent="Pas : "+steps+" · Cap : "+(planHdg()===null?"—":Math.round(planHdg())+"°")+" · Capteur : "+(evCount?"OK":"aucun signal")}
 function stopTrack(){tracking=false;window.removeEventListener("devicemotion",onMot);clearInterval(statT);LS.textContent="";try{if(wl){wl.release();wl=null}}catch(e){}BT.textContent="▶ Suivre mes pas";BT.classList.remove("loc-stop")}
-function startTrack(){if(tracking)return;askPerm().then(function(ok){if(!ok){LH.textContent="Autorisation refusée. Autorisez l’accès aux capteurs de mouvement pour ce site, puis réessayez.";return}startOri();tracking=true;evCount=0;steps=0;stepsSince=0;gA=9.81;sm=0;peaked=false;window.addEventListener("devicemotion",onMot);BT.textContent="■ Arrêter le suivi";BT.classList.add("loc-stop");LH.textContent="Suivi actif : marchez normalement, téléphone devant vous, écran allumé. Touchez « Ma position » pour recaler le point bleu.";try{if(navigator.wakeLock)navigator.wakeLock.request("screen").then(function(l){wl=l}).catch(function(){})}catch(e){}clearInterval(statT);statT=setInterval(updStat,500);setTimeout(function(){if(tracking&&evCount===0)LH.textContent="Aucun signal des capteurs. Ouvrez le site dans Chrome (pas dans une autre application), puis ⋮ → Paramètres → Paramètres des sites → Capteurs de mouvement → Autoriser."},3000)})}
+function startTrack(){if(tracking)return;askPerm().then(function(ok){if(!ok){LH.textContent="Autorisation refusée. Autorisez l’accès aux capteurs de mouvement pour ce site, puis réessayez.";return}startOri();tracking=true;evCount=0;steps=0;stepsSince=0;gA=9.81;sm=0;peaked=false;window.addEventListener("devicemotion",onMot);BT.textContent="■ Arrêter le suivi";BT.classList.add("loc-stop");LH.textContent="Suivi actif : marchez normalement, téléphone devant vous, écran allumé. Touchez « Ma position » pour recaler le point bleu.";try{if(navigator.wakeLock)navigator.wakeLock.request("screen").then(function(l){wl=l}).catch(function(){})}catch(e){}clearInterval(statT);statT=setInterval(updStat,500);if(faceAng!==null){LH.textContent="Restez face à la boutique pendant 3 secondes pour régler le cap, puis marchez.";clearTimeout(calT);calT=setTimeout(function(){if(tracking&&hdg!==null&&hdg!==undefined&&faceAng!==null){hOff=(faceAng-hdg+720)%360;faceAng=null;LH.textContent="Cap réglé : marchez normalement, téléphone devant vous."}},3000)}setTimeout(function(){if(tracking&&evCount===0)LH.textContent="Aucun signal des capteurs. Ouvrez le site dans Chrome (pas dans une autre application), puis ⋮ → Paramètres → Paramètres des sites → Capteurs de mouvement → Autoriser."},3000)})}
 BS.onclick=function(){askPerm().then(function(ok){if(ok)startOri()});if(locMode===2){locMode=0;BS.textContent="📍 Ma position";BS.classList.remove("loc-on");LH.textContent="Position enregistrée. Lancez « Suivre mes pas » si vous voulez que le point bleu avance quand vous marchez.";return}locMode=1;BS.textContent="Touchez où vous êtes…";BS.classList.add("loc-on");LH.textContent="Touchez sur le plan l’endroit exact où vous vous trouvez."};
 BT.onclick=function(){if(tracking){stopTrack();LH.textContent="Suivi arrêté.";return}if(!userPosition){LH.textContent="Définissez d’abord votre position : touchez « Ma position », puis le plan.";return}startTrack()};
-BR.onclick=function(){stopTrack();userPosition=null;anchor=null;locMode=0;BS.textContent="📍 Ma position";BS.classList.remove("loc-on");drawUserLocation();var u=document.getElementById("ur");if(u)u.innerHTML="";LH.textContent="Position effacée."};
+BR.onclick=function(){var _p=document.getElementById("posq");if(_p)_p.value="";var _m=document.getElementById("posmsg");if(_m)_m.textContent="";faceAng=null;var _hh=document.getElementById("hl2");if(_hh)_hh.innerHTML="";stopTrack();userPosition=null;anchor=null;locMode=0;BS.textContent="📍 Ma position";BS.classList.remove("loc-on");drawUserLocation();var u=document.getElementById("ur");if(u)u.innerHTML="";LH.textContent="Position effacée."};
+/* ===== Position par numéro de boutique, WC et entrées ===== */
+var faceAng=null,calT=null,posT=null;
+function normK(v){return /^[AB]\d+$/.test(v)?v[0]+(+v.slice(1)):(/^\d+$/.test(v)?String(+v):v)}
+function hlRects(rs,col){var g=document.getElementById("hl2");if(!g)return;g.innerHTML=rs.map(function(o){return'<rect x="'+o.x+'" y="'+o.y+'" width="'+o.w+'" height="'+o.H+'" rx="4" fill="'+col+'" fill-opacity=".4" stroke="'+col+'" stroke-width="5"/>'}).join("")}
+function bestPath(rects){if(!userPosition)return null;var g=gridOf(userPosition.floor),s=freeNear(g,userPosition.x,userPosition.y);if(s<0)return null;var r=dij(g,[s]),best=null;rects.forEach(function(o){ring(g,o,1).forEach(function(i){if(r.dist[i]<(best?best.d:1e8)){best={d:r.dist[i],i:i,o:o}}})});if(!best)return null;var pts=[],i=best.i;while(i>=0){pts.unshift([GX+(i%g.W+.5)*RS,GY+(Math.floor(i/g.W)+.5)*RS]);i=r.prev[i]}pts=rdp(pts,3);pts.unshift([userPosition.x,userPosition.y]);pts.push(clampTo(best.o,pts[pts.length-1]));return{pts:pts,o:best.o}}
+function drawBlue(pts){var ur=document.getElementById("ur");if(!ur)return;ur.innerHTML=pts?'<polyline points="'+pts.map(function(p){return p[0]+","+p[1]}).join(" ")+'" fill="none" stroke="#2563eb" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 13"/>':""}
+function scrollTo2(x,y){var K=m.getBoundingClientRect().width/1765;wrap.scrollTo({left:Math.max(0,(x-255)*K-wrap.clientWidth/2),top:Math.max(0,(y-440)*K-wrap.clientHeight/2),behavior:"smooth"})}
+function setPosFromText(){var el=document.getElementById("posq"),pm=document.getElementById("posmsg"),v=el.value.trim().toUpperCase().replace(/\s/g,"");if(!v){pm.textContent="";return}
+var k=normK(v),fl=0,c=null,isE=false;
+if(/^E\d$/.test(v)){var t=ST.filter(function(s){return s[0]===v})[0];if(t){fl=CUR;c={x:t[3],y:t[4],w:t[5],H:t[6]};isE=true}}
+else{fl=F[1].L[k]?1:(F[2].L[k]?2:0);if(fl)c=F[fl].L[k]}
+if(!c){pm.textContent="Numéro introuvable. Tapez le numéro écrit sur la boutique devant vous (ex. 1047, 2062, A45, B45).";return}
+if(fl!==CUR){draw(fl);clear()}
+var g=gridOf(fl),s=freeNear(g,c.x+c.w/2,c.y+c.H/2);if(s<0){pm.textContent="Impossible de placer ce point.";return}
+var px=GX+(s%g.W+.5)*RS,py=GY+(Math.floor(s/g.W)+.5)*RS;
+userPosition={x:px,y:py,floor:fl};anchor={x:px,y:py,floor:fl};stepsSince=0;locMode=0;BS.textContent="📍 Ma position";BS.classList.remove("loc-on");
+faceAng=Math.atan2(c.x+c.w/2-px,-((c.y+c.H/2)-py))*180/Math.PI;faceAng=(faceAng+720)%360;
+if(tracking&&hdg!==null&&hdg!==undefined){hOff=(faceAng-hdg+720)%360;faceAng=null}
+pm.textContent=isE?("Vous êtes à l’entrée "+v+" (étage "+fl+"). Tapez maintenant où vous allez."):("Vous êtes devant le local "+k+" (étage "+fl+"), face à la boutique. Tapez maintenant où vous allez.");
+drawUserLocation();drawRouteFromUser();noteFloor();scrollTo2(px,py)}
+function toilets(){var fl=userPosition?userPosition.floor:CUR;if(fl!==CUR)draw(fl);clear();var rs=(F[fl].WL||[]);hlRects(rs,"#0ea5e9");var bp=userPosition?bestPath(rs):null;drawBlue(bp?bp.pts:null);out.className="card";out.innerHTML='<b>Toilettes (WC) · étage '+fl+'</b><br>'+(rs.length?'Les WC sont en bleu clair sur le plan.':'Aucun WC repéré sur cet étage.')+(bp?' Le chemin depuis votre position est en pointillés bleus.':' Indiquez votre position (numéro de la boutique devant vous) pour voir le chemin.')+(fl===1?' Il y a aussi des WC à l’étage 2.':' Il y a aussi des WC à l’étage 1.');if(bp)scrollTo2(userPosition.x,userPosition.y)}
+function entrances(){var fl=userPosition?userPosition.floor:CUR;if(fl!==CUR)draw(fl);clear();var rs=ST.filter(function(s){return/^E\d$/.test(s[0])}).map(function(s){return{x:s[3],y:s[4],w:s[5],H:s[6],n:s[0]}});hlRects(rs,"#f59e0b");var bp=userPosition?bestPath(rs):null;drawBlue(bp?bp.pts:null);out.className="card";out.innerHTML='<b>Entrées de l’étage '+fl+' : '+rs.map(function(o){return o.n}).join(", ")+'</b><br>Elles sont en orange sur le plan, avec « Entrée E… » écrit au-dessus.'+(bp?'<br>Entrée la plus proche : <b>'+bp.o.n+'</b> (pointillés bleus).':'<br>Indiquez votre position pour voir le chemin vers la plus proche.');if(bp)scrollTo2(userPosition.x,userPosition.y)}
+var PQ=document.getElementById("posq");
+PQ.addEventListener("input",function(){clearTimeout(posT);posT=setTimeout(setPosFromText,700)});
+PQ.addEventListener("keydown",function(e){if(e.key==="Enter"){clearTimeout(posT);askPerm().then(function(ok){if(ok)startOri()});setPosFromText();PQ.blur()}});
 m.addEventListener("click",function(e){if(locMode){var p=svgPt(e);if(locMode===1){if(anchor&&anchor.floor===CUR&&stepsSince>=8){var sl=Math.hypot(p.x-anchor.x,p.y-anchor.y)/stepsSince;if(sl>2&&sl<40){STEP_U=.5*STEP_U+.5*sl;try{localStorage.setItem("stepU",String(STEP_U))}catch(er){}}}userPosition={x:p.x,y:p.y,floor:CUR};anchor={x:p.x,y:p.y,floor:CUR};stepsSince=0;locMode=2;BS.textContent="Passer cette étape";LH.textContent="Important pour que le point bleu avance dans le bon sens : touchez un point du plan dans la direction où vous regardez (par exemple le bout du couloir devant vous). Sinon, touchez « Passer cette étape ».";drawUserLocation();drawRouteFromUser();return}if(locMode===2){if(hdg!==null&&hdg!==undefined&&userPosition){var ang=Math.atan2(p.x-userPosition.x,-(p.y-userPosition.y))*180/Math.PI;hOff=(ang-hdg+720)%360;LH.textContent="Cap réglé. Touchez « Suivre mes pas » puis marchez."}else{LH.textContent="Aucun cap reçu du téléphone (capteurs non autorisés). Le point bleu ne pourra pas suivre vos pas, mais votre position reste affichée."}locMode=0;BS.textContent="📍 Ma position";BS.classList.remove("loc-on");drawUserLocation();return}}var id=e.target.getAttribute&&e.target.getAttribute("data-id");if(id){q.value=id;FORCE=1;search();FORCE=0}});
 
 document.querySelectorAll("#tabs .tab").forEach(function(b){b.onclick=function(){org=null;draw(+b.dataset.f);clear();q.value="";out.className="card mut";out.textContent="Étage "+b.dataset.f+" : saisissez un numéro pour voir son emplacement."}});
 </script>
 <script>
-var SITE_V="2026-12-01-1";
+var SITE_V="2026-12-06-1";
 function chkV(){var a=document.getElementById("ad");if((a&&!a.hidden)||(typeof tracking!=="undefined"&&tracking))return;fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==SITE_V)location.reload()}).catch(function(){})}
 document.addEventListener("visibilitychange",function(){if(!document.hidden)chkV()});
 setInterval(chkV,300000);
-if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("service-worker.js").catch(function(){})})}
+</script>
+<script>
+(function(){
+var V=document.getElementById("v-vente"),tk=null,me=null,ads=[],cat="",qs="",ak="",tm;
+try{tk=localStorage.getItem("tk")}catch(e){}
+var CATS=["Tout","Vêtements","Chaussures","Téléphones","Beauté","Alimentation","Maison","Autre"];
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function fmt(p){return Number(p).toLocaleString("fr-FR")+" FCFA"}
+function ph(t){t=t.replace(/\D/g,"");return t.length===9&&t[0]==="6"?"237"+t:t}
+function $(i){return document.getElementById(i)}
+function val(i){return $(i).value.trim()}
+function api(p,o){o=o||{};o.headers=o.headers||{};if(tk)o.headers.Authorization="Bearer "+tk;return fetch("/api/"+p,o).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||"Erreur");return j})})}
+function er(e){var d=$("err");if(d)d.textContent=e instanceof TypeError?(location.protocol.indexOf("http")!==0?"Ouvrez le site depuis son adresse en ligne (https://…), pas depuis un fichier du téléphone.":"Serveur injoignable : vérifiez internet, ou le serveur n’est pas encore installé."):e.message}
+var BK='<button class="bt" data-a="back" style="background:#64748b">← Retour</button>',FT='<p class="mut" style="text-align:center">Créé par Sublime Joël</p>';
+function btn(t,a,v,x){return '<button class="bt" data-a="'+a+'"'+(v!=null?' data-v="'+esc(v)+'"':'')+(x?' style="'+x+'"':'')+'>'+t+'</button>'}
+function list(){
+var h='<h1>🛍️ Vente</h1><p class="sub">Annonces des boutiques du centre commercial</p>';
+h+=me?btn("＋ Publier une annonce","new")+" "+btn("Boutique "+esc(me.shop)+" · Déconnexion","out",null,"background:#64748b"):btn("Vendeur : connexion / inscription","auth");
+h+='<input id="vq" placeholder="Rechercher une annonce" value="'+esc(qs)+'" style="margin-top:10px"><div class="chips">'+CATS.map(function(c){var v=c==="Tout"?"":c;return '<button class="chip'+(v===cat?" on":"")+'" data-a="cat" data-v="'+v+'">'+c+'</button>'}).join("")+'</div><div id="ads" class="mut">Chargement…</div>'+FT;
+V.innerHTML=h;load()}
+function load(){api("ads?cat="+encodeURIComponent(cat)+"&q="+encodeURIComponent(qs)).then(function(j){ads=j.ads;var el=$("ads");if(!el)return;el.className="";el.innerHTML=ads.length?'<div class="grid">'+ads.map(function(a,i){return '<div class="ad" data-a="open" data-v="'+i+'"><img loading="lazy" alt="" src="/api/photo/'+esc(a.photo)+'"><div><div class="pr">'+fmt(a.price)+'</div>'+esc(a.title)+'<div class="mut">Boutique '+esc(a.shop)+'</div></div></div>'}).join("")+'</div>':"Aucune annonce pour le moment."}).catch(function(){var el=$("ads");if(el)el.innerHTML='<div class="card">Connectez-vous à internet pour voir les annonces. Le plan reste disponible hors ligne.</div>'})}
+function detail(i){var a=ads[i],w=a.phone.replace(/\D/g,"");
+V.innerHTML=BK+'<img alt="" src="/api/photo/'+esc(a.photo)+'" style="width:100%;border-radius:12px;margin-top:10px"><h1 style="margin-top:10px">'+esc(a.title)+'</h1><div class="pr">'+fmt(a.price)+'</div><p>'+esc(a.descr)+'</p><p class="mut">'+esc(a.category)+" · Boutique N° "+esc(a.shop)+" · "+esc(a.vname)+'</p><a class="bt" href="https://wa.me/'+w+"?text="+encodeURIComponent("Bonjour, votre annonce : "+a.title)+'">WhatsApp</a> <a class="bt" href="tel:+'+w+'">Appeler</a> '+btn("📍 Voir sur le plan","plan",a.shop)+(me&&me.id===a.vendor_id?" "+btn("Supprimer","del",a.id,"background:#dc2626"):"")+FT}
+function auth(reg){
+V.innerHTML=BK+'<h1 style="margin-top:10px">'+(reg?"Créer un compte vendeur":"Connexion vendeur")+'</h1><input id="as" placeholder="N° de votre boutique (ex. 1047)">'+(reg?'<input id="an" placeholder="Votre nom"><input id="ap" type="tel" placeholder="N° WhatsApp avec indicatif (ex. 237655000000)">':"")+'<input id="aw" type="password" placeholder="Mot de passe (6 caractères minimum)"><div id="err" class="err"></div>'+btn(reg?"Créer mon compte":"Se connecter",reg?"reg":"log")+" "+btn(reg?"J’ai déjà un compte":"Pas de compte ? S’inscrire","auth",reg?"":"1","background:#64748b")+FT}
+function verif(r){V.innerHTML='<h1>Dernière étape</h1><div class="card">Votre code : <b style="font-size:1.5rem">'+esc(r.code)+'</b><p>Touchez le bouton : WhatsApp s’ouvre avec le message prêt, envoyez-le. Votre compte sera activé après confirmation.</p><a class="bt" href="https://wa.me/'+esc(r.wa)+"?text="+encodeURIComponent("Code de vérification MALL : "+r.code+" (boutique "+r.shop+")")+'">Vérifier avec WhatsApp</a></div>'+BK}
+function form(){V.innerHTML=BK+'<h1 style="margin-top:10px">Nouvelle annonce</h1><input id="pt" placeholder="Titre" maxlength="80"><input id="pp" type="number" inputmode="numeric" placeholder="Prix en FCFA"><select id="pc">'+CATS.slice(1).map(function(c){return "<option>"+c+"</option>"}).join("")+'</select><textarea id="pd" rows="4" maxlength="500" placeholder="Description"></textarea><input id="pf" type="file" accept="image/*"><div id="err" class="err"></div>'+btn("Publier","pub")}
+function shrink(f){return new Promise(function(ok,ko){var im=new Image(),u=URL.createObjectURL(f);im.onload=function(){var s=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){b?ok(b):ko(new Error("Photo illisible"))},"image/jpeg",.8)};im.onerror=function(){ko(new Error("Photo illisible"))};im.src=u})}
+function admin(){V.innerHTML='<h1>Administration</h1><input id="ak" type="password" placeholder="Clé administrateur" value="'+esc(ak)+'"><div id="err" class="err"></div>'+btn("Charger","adm")+'<div id="al"></div>'}
+function adm(){ak=val("ak");api("admin/vendors",{headers:{"x-admin-key":ak}}).then(function(j){$("al").innerHTML=j.vendors.map(function(v){return '<div class="card">Boutique <b>'+esc(v.shop)+"</b> · "+esc(v.name)+" · "+esc(v.phone)+"<br>Code : <b>"+esc(v.code)+"</b> · "+(v.verified?"✅ actif":"⏳ en attente")+"<br>"+(v.verified?"":btn("Activer","av",v.id)+" ")+btn("Supprimer","dv",v.id,"background:#dc2626")+"</div>"}).join("")||"Aucun vendeur."}).catch(er)}
+function ad(p,b){return api("admin/"+p,{method:"POST",headers:{"x-admin-key":ak,"content-type":"application/json"},body:JSON.stringify(b)}).then(adm).catch(er)}
+function go(){(tk?api("me").then(function(j){me=j.me}).catch(function(e){if(!(e instanceof TypeError)){tk=null;me=null;try{localStorage.removeItem("tk")}catch(x){}}}):Promise.resolve()).then(function(){location.hash==="#admin"?admin():list()})}
+function tab(t){$("v-plan").hidden=t!=="plan";V.hidden=t!=="vente";[].forEach.call(document.querySelectorAll("#nav button"),function(b){b.classList.toggle("on",b.dataset.t===t)});if(t==="vente")go();window.scrollTo(0,0)}
+document.getElementById("nav").onclick=function(e){var b=e.target.closest("button");if(b)tab(b.dataset.t)};
+V.addEventListener("input",function(e){if(e.target.id==="vq"){qs=e.target.value.trim();clearTimeout(tm);tm=setTimeout(load,300)}});
+V.addEventListener("click",function(e){var b=e.target.closest("[data-a]");if(!b)return;var a=b.dataset.a,v=b.dataset.v;
+if(a==="back")list();else if(a==="cat"){cat=v;list()}else if(a==="open")detail(+v);else if(a==="auth")auth(!v);else if(a==="new")form();
+else if(a==="plan"){tab("plan");var q=$("q");q.value=v;q.dispatchEvent(new Event("input"))}
+else if(a==="out"){tk=null;me=null;try{localStorage.removeItem("tk")}catch(x){}list()}
+else if(a==="del"){if(confirm("Supprimer cette annonce ?"))api("ads/"+v,{method:"DELETE"}).then(list).catch(er)}
+else if(a==="reg")api("register",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({shop:val("as"),name:val("an"),phone:ph(val("ap")),password:$("aw").value})}).then(verif).catch(er);
+else if(a==="log")api("login",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({shop:val("as"),password:$("aw").value})}).then(function(j){tk=j.token;me=j.me;try{localStorage.setItem("tk",tk)}catch(x){}list()}).catch(er);
+else if(a==="pub"){var f=$("pf").files[0];if(!f||!val("pt")||!val("pp"))return er(new Error("Titre, prix et photo obligatoires."));b.disabled=true;shrink(f).then(function(bl){return api("photo",{method:"POST",headers:{"content-type":"image/jpeg"},body:bl})}).then(function(r){return api("ads",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({title:val("pt"),price:+val("pp"),category:$("pc").value,descr:val("pd"),photo:r.key})})}).then(list).catch(function(e){b.disabled=false;er(e)})}
+else if(a==="adm")adm();else if(a==="av")ad("verify",{id:+v});else if(a==="dv"){if(confirm("Supprimer ce vendeur et ses annonces ?"))ad("delete-vendor",{id:+v})}});
+if("serviceWorker"in navigator)navigator.serviceWorker.register("/sw.js").catch(function(){});
+})();
+
 </script>
 </body>
 </html>
